@@ -1,62 +1,23 @@
-# 🚗 MotoCity Products
+# MotoCity Products 🚗💰
 
-**Digital products, funnels, and lead magnets for the automotive audience — built with AI, sold on Systeme.io.**
+**Digital products, lead magnets, and funnels from the MotoCity.autos operation.**
 
-Part of the [HULK ecosystem](https://github.com/Nate3point0) by [@Nate3point0](https://github.com/Nate3point0).
-
----
-
-## What This Is
-
-MotoCity is an automotive content and digital product brand. This repo contains the HTML, copy, and assets for MotoCity's funnel ecosystem — opt-in pages, thank-you pages, lead magnets, and product landing pages, all built as single-file HTML ready to deploy on Systeme.io.
-
-Every page is AI-generated, human-refined, and battle-tested on live traffic.
-
----
+This repo holds the working assets behind an automotive digital business — car flipping, detailing, and the content/funnel machine around them. Built in public: what works gets kept, what doesn't gets deleted.
 
 ## What's Inside
 
----
+- **Lead magnets** — checklists, guides, and calculators that feed the funnel
+- **Funnel assets** — copy, email sequences, and page structures
+- **Digital products** — templates and kits sold across Etsy, Payhip, and Systeme.io
 
-## Live Funnels
+## The Ecosystem
 
-- 🔗 [MotoCity Hub](https://moto-city.systeme.io) — main brand page
-- 📥 Car Buying Guide funnel
-- 📥 Auto Insurance Secrets funnel
-- 📥 First-Time Buyer Checklist funnel
+| Asset class | Where it lives |
+|---|---|
+| Funnels & products | [motocity.systeme.io](https://motocity.systeme.io) |
+| AI skills powering the machine | [hulk-skills](https://github.com/Nate3point0/hulk-skills) |
+| AI-to-AI work handoff protocol | [hulk-relay](https://github.com/Nate3point0/hulk-relay) |
 
----
+## License
 
-## Tech Stack
-
-- **Platform:** Systeme.io (Startup plan)
-- **Pages:** Single-file HTML with embedded CSS/JS
-- **Design:** CSS custom properties (brand tokens) — one change updates all pages
-- **PDFs:** Generated via Python + WeasyPrint, styled to match brand
-- **Email:** Systeme.io native sequences with TipTap HTML
-- **AI:** Claude (copy) + ComfyUI (visuals) + HULK infrastructure (automation)
-
----
-
-## How to Deploy a Page to Systeme.io
-
-1. Open the `.html` file
-2. Copy all content
-3. In Systeme.io → Page Editor → add a **Raw HTML** block
-4. Paste → Save → Publish
-
-No build step. No dependencies. Paste and go.
-
----
-
-## Design System
-
-All pages share one set of brand tokens:
-
-```css
---mc-primary: #E63946;      /* MotoCity red */
---mc-dark: #1A1A2E;         /* Deep navy background */
---mc-accent: #F4A261;       /* Warm orange accent */
---mc-text: #FFFFFF;
---mc-font: 'Inter', sans-serif;
-```
+MIT — see [LICENSE](LICENSE)
