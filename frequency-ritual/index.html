@@ -1248,7 +1248,7 @@ body.offline .offline-bar { display: flex; }
         </div>
       </div>
       <button class="ob-btn" id="ob-start">Begin Your Ritual</button>
-      <div class="ob-step-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+      <div class="ob-step-dots"><div class="ob-dot active"></div><div class="ob-dot"></div></div>
     </div>
 
     <!-- Step 2: Constitution Quiz -->
@@ -1273,30 +1273,10 @@ body.offline .offline-bar { display: flex; }
           <span>Flat — unmotivated, low energy, need a spark</span>
         </button>
       </div>
-      <div class="ob-step-dots" style="margin-top:20px;"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+      <div class="ob-step-dots" style="margin-top:20px;"><div class="ob-dot"></div><div class="ob-dot active"></div></div>
     </div>
 
-    <!-- Step 3: Email Capture -->
-    <div class="onboard-step" id="ob-step-3">
-      <div class="email-step-icon">✦</div>
-      <div class="ob-eyebrow">Unlock Your Protocol</div>
-      <h2 class="ob-title" style="font-size:1.3rem;">Get your personalized daily sequence</h2>
-      <ul class="email-benefit-list">
-        <li><span class="benefit-check">✦</span> Your archetype's optimized frequency order</li>
-        <li><span class="benefit-check">✦</span> Free access to 5 of the 7 frequencies</li>
-        <li><span class="benefit-check">✦</span> 10-Day Reset protocol PDF delivered to inbox</li>
-        <li><span class="benefit-check">✦</span> Weekly frequency guidance by email</li>
-      </ul>
-      <div class="email-form">
-        <input type="text" class="email-input" id="ob-name" placeholder="First name" autocomplete="given-name">
-        <input type="email" class="email-input" id="ob-email" placeholder="Email address" autocomplete="email">
-        <button class="ob-btn" id="ob-submit">Unlock My Protocol</button>
-        <button class="ob-btn ghost" id="ob-skip">Skip — explore free access only</button>
-      </div>
-      <p class="ob-privacy">No spam. Unsubscribe any time. By entering you agree to receive the 330 Year Protocol guide and occasional healing protocols.</p>
-      <div class="ob-step-dots" style="margin-top:16px;"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
-    </div>
-
+    
   </div>
 </div>
 
@@ -1469,8 +1449,7 @@ body.offline .offline-bar { display: flex; }
    CONFIG — Replace these with your actual URLs
 ═══════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  // Paste your Zapier / Make webhook URL here → connects to Systeme.io
-  WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/YOUR_HOOK_ID',
+  // Email capture is handled by the Systeme.io opt-in page upstream — no webhook needed.
   // Your Systeme.io checkout page URL for the $7 offer
   CHECKOUT_URL: 'https://moto-city.systeme.io/healthcheckout',
   // Unlock all features after email capture (true = email unlocks premium)
@@ -2074,24 +2053,7 @@ function unlockPremium() {
 /* ═══════════════════════════════════════════════════════════════
    EMAIL CAPTURE → WEBHOOK
 ═══════════════════════════════════════════════════════════════ */
-async function submitEmail(name, email) {
-  try {
-    if (!CONFIG.WEBHOOK_URL.includes('YOUR_HOOK_ID')) {
-      await fetch(CONFIG.WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, archetype, source: 'frequency-ritual-app', date: new Date().toISOString() }),
-        mode: 'no-cors'
-      });
-    }
-  } catch (e) { /* fail silently — user experience must not break */ }
-
-  hasEmail = true;
-  localStorage.setItem('fr_email', '1');
-  localStorage.setItem('fr_email_address', email);
-  if (CONFIG.EMAIL_UNLOCKS_PREMIUM) unlockPremium();
-  else { buildFreqRow(); buildRitualList(); buildGuidePage(); }
-}
+// submitEmail() removed — Systeme.io native opt-in handles capture.
 
 /* ═══════════════════════════════════════════════════════════════
    TOAST
@@ -2145,6 +2107,11 @@ function showOnboardStep(n) {
 function completeOnboard() {
   document.getElementById('onboard').classList.add('hidden');
   localStorage.setItem('fr_onboarded', '1');
+  // Email is captured by the Systeme.io opt-in page BEFORE this app loads,
+  // so anyone reaching the app has already subscribed.
+  hasEmail = true;
+  localStorage.setItem('fr_email', '1');
+  buildFreqRow(); buildRitualList();
   if (archetype) buildGuidePage();
   updateStreakBadge();
 }
@@ -2158,27 +2125,12 @@ document.querySelectorAll('.quiz-opt').forEach(btn => {
     document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('sel'));
     btn.classList.add('sel');
     pendingArchetype = btn.dataset.type;
-    setTimeout(() => showOnboardStep(3), 280);
+    setTimeout(() => { if (pendingArchetype) { archetype = pendingArchetype; localStorage.setItem('fr_archetype', archetype); } completeOnboard(); }, 280);
   });
 });
 
-// Submit email
-document.getElementById('ob-submit').addEventListener('click', async () => {
-  const name = document.getElementById('ob-name').value.trim();
-  const email = document.getElementById('ob-email').value.trim();
-  if (!email || !email.includes('@')) { showToast('Enter a valid email'); return; }
-  if (pendingArchetype) { archetype = pendingArchetype; localStorage.setItem('fr_archetype', archetype); }
-  document.getElementById('ob-submit').textContent = 'Sending…';
-  await submitEmail(name, email);
-  document.getElementById('ob-submit').textContent = 'Unlock My Protocol';
-  completeOnboard();
-});
-
-// Skip
-document.getElementById('ob-skip').addEventListener('click', () => {
-  if (pendingArchetype) { archetype = pendingArchetype; localStorage.setItem('fr_archetype', archetype); }
-  completeOnboard();
-});
+// Email capture is handled natively by the Systeme.io opt-in page upstream —
+// the app no longer collects it. (Step 3 of onboarding was removed.)
 
 /* ═══════════════════════════════════════════════════════════════
    BIND CONTROLS
