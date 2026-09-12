@@ -1,0 +1,2330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frequency Ritual — 330 Year Healing System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060509">
+<meta name="description" content="Ancient bio-electric healing protocols. 7 sacred frequencies, personalized to your constitution.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --bg0: #060509;
+  --bg1: #0f0c16;
+  --bg2: #18142280;
+  --bg3: #1a1526;
+  --border: #1d1826;
+  --border-hi: #2e2540;
+  --gold: #c8a96e;
+  --gold-dim: rgba(200,169,110,0.1);
+  --gold-glow: rgba(200,169,110,0.28);
+  --gold-bright: #dfc07e;
+  --violet: #9b7fe8;
+  --violet-dim: rgba(155,127,232,0.13);
+  --violet-glow: rgba(155,127,232,0.3);
+  --t1: #ede5d8;
+  --t2: #9a8fa8;
+  --t3: #4a4257;
+  --t4: #2c2638;
+  --green: #7effa0;
+  --red: #ff7e7e;
+  --font: system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono: 'SF Mono','Fira Code','Consolas',monospace;
+  --serif: Georgia,'Times New Roman',serif;
+  --radius: 3px;
+  --safe-b: max(16px, env(safe-area-inset-bottom));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; -webkit-font-smoothing: antialiased; color-scheme: dark; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg0);
+  color: var(--t1);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════
+   ONBOARD OVERLAY
+═══════════════════════════════════════════ */
+.onboard-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg0);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  overflow-y: auto;
+}
+.onboard-overlay.hidden { display: none; }
+
+.onboard-steps {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+}
+.onboard-step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 40px 28px;
+  text-align: center;
+}
+.onboard-step.active { display: flex; }
+
+/* Step 1: Welcome */
+.ob-logo {
+  width: 72px; height: 72px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 28px;
+  position: relative;
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+.ob-logo::before {
+  content: '';
+  position: absolute; inset: 8px;
+  border: 1px solid rgba(200,169,110,0.35);
+  border-radius: 50%;
+}
+.ob-logo::after {
+  content: '';
+  position: absolute; inset: -8px;
+  border: 1px solid rgba(200,169,110,0.1);
+  border-radius: 50%;
+}
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 var(--gold-glow); }
+  50% { box-shadow: 0 0 32px 4px var(--gold-glow); }
+}
+.ob-symbol { font-size: 1.6rem; color: var(--gold); }
+
+.ob-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.ob-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--t1);
+  line-height: 1.25;
+  margin-bottom: 12px;
+  text-wrap: balance;
+  letter-spacing: 0.015em;
+}
+.ob-body {
+  font-size: 0.88rem;
+  color: var(--t2);
+  line-height: 1.65;
+  max-width: 300px;
+  margin: 0 auto 36px;
+  text-wrap: balance;
+}
+
+/* Proof row */
+.ob-proof-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+.ob-proof-item {
+  text-align: center;
+}
+.ob-proof-num {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  color: var(--gold);
+  display: block;
+  font-weight: 700;
+  line-height: 1;
+}
+.ob-proof-label {
+  font-size: 0.62rem;
+  color: var(--t3);
+  margin-top: 3px;
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+/* Quiz step */
+.quiz-q {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--t1);
+  margin-bottom: 20px;
+  text-wrap: balance;
+  line-height: 1.4;
+  max-width: 280px;
+}
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 340px;
+}
+.quiz-opt {
+  background: var(--bg1);
+  border: 1px solid var(--border-hi);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.83rem;
+  color: var(--t2);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-opt:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--t1); }
+.quiz-opt.sel { background: var(--gold-dim); border-color: var(--gold); color: var(--t1); }
+.quiz-opt-emoji { font-size: 1rem; flex-shrink: 0; }
+
+/* Email step */
+.email-step-icon { font-size: 2rem; margin-bottom: 20px; }
+.email-benefit-list {
+  list-style: none;
+  text-align: left;
+  max-width: 280px;
+  margin: 0 auto 28px;
+}
+.email-benefit-list li {
+  font-size: 0.82rem;
+  color: var(--t2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.email-benefit-list li:last-child { border-bottom: none; }
+.benefit-check { color: var(--gold); font-size: 0.75rem; }
+
+.email-form {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.email-input {
+  background: var(--bg1);
+  border: 1px solid var(--border-hi);
+  color: var(--t1);
+  font-size: 0.9rem;
+  font-family: var(--font);
+  padding: 14px 16px;
+  outline: none;
+  width: 100%;
+  border-radius: var(--radius);
+  transition: border-color 0.15s;
+}
+.email-input:focus { border-color: var(--gold); }
+.email-input::placeholder { color: var(--t3); }
+
+.ob-privacy {
+  font-size: 0.65rem;
+  color: var(--t3);
+  margin-top: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons */
+.ob-btn {
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg0);
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  transition: background 0.15s;
+  width: 100%;
+  max-width: 320px;
+}
+.ob-btn:hover { background: var(--gold-bright); }
+.ob-btn.ghost {
+  background: none;
+  color: var(--t3);
+  border: 1px solid var(--border-hi);
+  font-weight: 400;
+  margin-top: 4px;
+}
+.ob-btn.ghost:hover { color: var(--t2); border-color: var(--border-hi); background: var(--bg1); }
+
+.ob-step-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 28px;
+}
+.ob-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border-hi);
+  transition: background 0.2s;
+}
+.ob-dot.active { background: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   APP HEADER
+═══════════════════════════════════════════ */
+.app-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 0;
+  flex-shrink: 0;
+}
+.app-logo-row { display: flex; flex-direction: column; }
+.app-logo-name {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--t1);
+  line-height: 1;
+}
+.app-logo-sub {
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 3px;
+  opacity: 0.7;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,169,110,0.2);
+  padding: 4px 9px;
+  border-radius: 100px;
+}
+.streak-fire { font-size: 0.75rem; }
+.streak-count {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.h-btn {
+  background: none;
+  border: 1px solid var(--border-hi);
+  color: var(--t3);
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  transition: border-color 0.15s, color 0.15s;
+}
+.h-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   MANDALA
+═══════════════════════════════════════════ */
+.mandala-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 14px auto 4px;
+  flex-shrink: 0;
+}
+#mandala-canvas {
+  width: 280px;
+  height: 280px;
+  display: block;
+}
+.mandala-center-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  width: 120px;
+}
+.m-hz {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+  text-shadow: 0 0 20px var(--gold-glow);
+  font-variant-numeric: tabular-nums;
+}
+.m-hz-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  opacity: 0.55;
+  display: block;
+  margin-top: 1px;
+}
+.m-name {
+  font-size: 0.72rem;
+  color: var(--t2);
+  margin-top: 5px;
+  letter-spacing: 0.03em;
+  display: block;
+  line-height: 1.3;
+}
+.m-tradition {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  color: var(--t3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 3px;
+}
+
+/* ═══════════════════════════════════════════
+   PLAYER CONTROLS
+═══════════════════════════════════════════ */
+.main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 12px;
+}
+.c-btn {
+  background: none;
+  border: 1px solid var(--border-hi);
+  color: var(--t2);
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  transition: border-color 0.15s, color 0.15s;
+}
+.c-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Timer ring around play button */
+.play-ring-wrap {
+  position: relative;
+  width: 64px; height: 64px;
+  flex-shrink: 0;
+}
+.play-ring-svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.play-ring-track {
+  fill: none;
+  stroke: var(--border-hi);
+  stroke-width: 2;
+}
+.play-ring-progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.play-btn-main {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  color: var(--bg0);
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 0 28px var(--gold-glow);
+  position: absolute;
+  inset: 0;
+}
+.play-btn-main:hover { background: var(--gold-bright); transform: scale(1.04); }
+.play-btn-main:active { transform: scale(0.96); }
+.play-btn-main.playing { background: var(--violet); box-shadow: 0 0 28px var(--violet-glow); }
+
+/* Binaural mode toggle */
+.binaural-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.binaural-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--t3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.binaural-chips {
+  display: flex;
+  gap: 4px;
+}
+.bi-chip {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  padding: 3px 8px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  color: var(--t3);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  border-radius: 100px;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.bi-chip:hover { background: var(--gold-dim); border-color: var(--border-hi); color: var(--t2); }
+.bi-chip.active { background: var(--violet-dim); border-color: var(--violet); color: var(--violet); }
+
+/* ═══════════════════════════════════════════
+   TIMER ROW
+═══════════════════════════════════════════ */
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.timer-chip {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  padding: 5px 10px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  color: var(--t3);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  border-radius: 100px;
+}
+.timer-chip:hover, .timer-chip.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.timer-display {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--gold);
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════════
+   FREQUENCY SELECTOR
+═══════════════════════════════════════════ */
+.section-divider {
+  width: 100%;
+  padding: 0 20px;
+  margin-bottom: 10px;
+}
+.divider-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+
+.freq-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 20px 4px;
+  scrollbar-width: none;
+  margin-bottom: 14px;
+}
+.freq-scroll-wrap::-webkit-scrollbar { display: none; }
+.freq-scroll-row { display: flex; gap: 6px; width: max-content; }
+
+.freq-pill {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  padding: 10px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background 0.12s, border-color 0.12s;
+  border-radius: var(--radius);
+  min-width: 70px;
+  text-align: center;
+  position: relative;
+}
+.freq-pill:hover { background: var(--gold-dim); border-color: var(--border-hi); }
+.freq-pill.active { background: var(--gold-dim); border-color: var(--gold); }
+.freq-pill.locked { opacity: 0.45; cursor: default; }
+.freq-pill.locked:hover { background: var(--bg1); border-color: var(--border); }
+.freq-pill-lock {
+  position: absolute;
+  top: 4px; right: 5px;
+  font-size: 0.55rem;
+  color: var(--t3);
+}
+.freq-pill-hz {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.freq-pill.active .freq-pill-hz { text-shadow: 0 0 10px var(--gold-glow); }
+.freq-pill-name {
+  font-size: 0.58rem;
+  color: var(--t3);
+  display: block;
+  line-height: 1.2;
+}
+
+/* ═══════════════════════════════════════════
+   EFFECT CARD
+═══════════════════════════════════════════ */
+.effect-card {
+  margin: 0 20px 16px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  padding: 13px 15px;
+  border-radius: var(--radius);
+}
+.effect-card-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 5px;
+}
+.effect-card-text {
+  font-size: 0.8rem;
+  color: var(--t2);
+  line-height: 1.58;
+}
+.effect-card-action {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════
+   VOLUME
+═══════════════════════════════════════════ */
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  margin-bottom: 4px;
+}
+.vol-icon { font-size: 0.8rem; color: var(--t3); }
+input[type=range] {
+  -webkit-appearance: none;
+  flex: 1;
+  height: 2px;
+  background: var(--border-hi);
+  outline: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════════ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(6,5,9,0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 6px 0 var(--safe-b);
+  z-index: 50;
+}
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-tab-icon { font-size: 1rem; }
+.nav-tab-label {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t3);
+  transition: color 0.15s;
+}
+.nav-tab.active .nav-tab-label { color: var(--gold); }
+.nav-tab.active .nav-tab-icon { filter: drop-shadow(0 0 4px var(--gold-glow)); }
+
+/* ═══════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════ */
+.page { display: none; width: 100%; padding-bottom: calc(56px + var(--safe-b)); }
+.page.active { display: block; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 22px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.page-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.page-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--t1);
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+}
+.page-sub {
+  font-size: 0.77rem;
+  color: var(--t2);
+  line-height: 1.55;
+}
+
+/* ── RITUAL PAGE ── */
+.ritual-list { display: flex; flex-direction: column; }
+.ritual-card {
+  border-bottom: 1px solid var(--border);
+  padding: 15px 20px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 13px;
+  align-items: start;
+  transition: background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ritual-card:hover { background: var(--gold-dim); }
+.ritual-card.expanded { background: var(--bg1); }
+.ritual-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border-hi);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.ritual-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--t1);
+  margin-bottom: 2px;
+}
+.ritual-freqs {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+.ritual-desc { font-size: 0.73rem; color: var(--t3); line-height: 1.4; }
+.ritual-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ritual-dur {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--t3);
+}
+.ritual-chevron {
+  color: var(--t3);
+  font-size: 0.65rem;
+  transition: transform 0.2s;
+}
+.ritual-card.expanded .ritual-chevron { transform: rotate(180deg); }
+.ritual-steps {
+  display: none;
+  padding: 10px 20px 14px 77px;
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border);
+}
+.ritual-card.expanded + .ritual-steps { display: block; }
+.ritual-step {
+  display: flex;
+  gap: 11px;
+  margin-bottom: 11px;
+  align-items: flex-start;
+}
+.ritual-step:last-child { margin-bottom: 0; }
+.step-seq {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: var(--gold);
+  width: 22px;
+  flex-shrink: 0;
+  padding-top: 2px;
+  letter-spacing: 0.06em;
+}
+.step-title { font-size: 0.77rem; font-weight: 600; color: var(--t1); margin-bottom: 2px; }
+.step-desc { font-size: 0.7rem; color: var(--t3); line-height: 1.4; }
+.ritual-start-btn {
+  display: block;
+  width: 100%;
+  margin-top: 13px;
+  padding: 10px;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg0);
+  transition: background 0.15s;
+  border-radius: var(--radius);
+}
+.ritual-start-btn:hover { background: var(--gold-bright); }
+.ritual-card.locked-ritual { opacity: 0.45; cursor: default; }
+.ritual-card.locked-ritual:hover { background: transparent; }
+
+/* ── GUIDE PAGE ── */
+.guide-archetype-banner {
+  margin: 14px 20px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,169,110,0.28);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.archetype-badge {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.archetype-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.archetype-title { font-size: 0.92rem; font-weight: 700; color: var(--t1); margin-bottom: 2px; }
+.archetype-trait { font-size: 0.7rem; color: var(--t2); line-height: 1.35; }
+
+.guide-section { padding: 0 20px; margin-bottom: 22px; }
+.guide-section-title {
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 13px;
+}
+.daily-step {
+  display: flex;
+  gap: 13px;
+  margin-bottom: 13px;
+  align-items: flex-start;
+}
+.daily-time {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--gold);
+  width: 56px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+  padding-top: 2px;
+}
+.daily-hz-badge {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,169,110,0.2);
+  color: var(--gold);
+  padding: 1px 7px;
+  display: inline-block;
+  margin-bottom: 3px;
+  letter-spacing: 0.04em;
+  border-radius: 100px;
+}
+.daily-title { font-size: 0.78rem; font-weight: 600; color: var(--t1); margin-bottom: 2px; }
+.daily-desc { font-size: 0.7rem; color: var(--t3); line-height: 1.4; }
+.play-this-btn {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  padding: 0;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.play-this-btn:hover { opacity: 1; }
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.session-item:last-child { border-bottom: none; }
+.session-freq {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.session-name { font-size: 0.7rem; color: var(--t2); margin-top: 1px; }
+.session-date { font-family: var(--mono); font-size: 0.58rem; color: var(--t3); text-align: right; }
+.session-dur { font-family: var(--mono); font-size: 0.56rem; color: var(--t3); margin-top: 1px; text-align: right; }
+.session-empty {
+  font-size: 0.78rem;
+  color: var(--t3);
+  padding: 14px 0;
+  text-align: center;
+}
+
+.action-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: 1px solid var(--border-hi);
+  color: var(--t3);
+  cursor: pointer;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  transition: border-color 0.15s, color 0.15s;
+  border-radius: var(--radius);
+}
+.action-btn:hover { border-color: var(--gold); color: var(--gold); }
+.action-btn + .action-btn { margin-top: 8px; }
+
+/* ═══════════════════════════════════════════
+   UNLOCK GATE
+═══════════════════════════════════════════ */
+.gate-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,5,9,0.92);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.gate-modal.show { opacity: 1; pointer-events: all; }
+.gate-inner {
+  background: var(--bg1);
+  border: 1px solid var(--border-hi);
+  padding: 28px 24px;
+  max-width: 340px;
+  width: 100%;
+  border-radius: var(--radius);
+  animation: rise 0.35s ease-out;
+}
+@keyframes rise { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.gate-icon { font-size: 2rem; margin-bottom: 14px; }
+.gate-title {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.gate-body {
+  font-size: 0.8rem;
+  color: var(--t2);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.gate-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.gate-price-num {
+  font-family: var(--mono);
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gate-price-label { font-size: 0.78rem; color: var(--t2); }
+.gate-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.gate-features li {
+  font-size: 0.78rem;
+  color: var(--t2);
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.gate-features li:last-child { border-bottom: none; }
+.gate-check { color: var(--gold); font-size: 0.7rem; }
+.gate-cta {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg0);
+  transition: background 0.15s;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+.gate-cta:hover { background: var(--gold-bright); }
+.gate-dismiss {
+  background: none;
+  border: none;
+  color: var(--t3);
+  cursor: pointer;
+  font-size: 0.73rem;
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════
+   COMPLETION FLASH
+═══════════════════════════════════════════ */
+.completion-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,5,9,0.9);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  text-align: center;
+  padding: 24px;
+}
+.completion-flash.show { opacity: 1; pointer-events: all; }
+.comp-inner { animation: rise 0.45s ease-out; }
+.comp-icon { font-size: 2.5rem; margin-bottom: 10px; }
+.comp-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.comp-sub { font-size: 0.82rem; color: var(--t2); line-height: 1.5; margin-bottom: 8px; }
+.comp-streak {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 22px;
+}
+.comp-btns { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.comp-close {
+  padding: 11px 32px;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--bg0);
+  border-radius: var(--radius);
+  pointer-events: all;
+}
+.comp-upsell {
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  pointer-events: all;
+}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: calc(60px + var(--safe-b) + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg3);
+  border: 1px solid var(--border-hi);
+  color: var(--t1);
+  font-size: 0.78rem;
+  padding: 9px 18px;
+  border-radius: 100px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Install prompt */
+.install-bar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--gold-dim);
+  border-bottom: 1px solid rgba(200,169,110,0.2);
+  width: 100%;
+}
+.install-bar.show { display: flex; }
+.install-bar-text { font-size: 0.76rem; color: var(--t2); flex: 1; }
+.install-bar-btn {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--gold);
+  border: none;
+  color: var(--bg0);
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 100px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.install-bar-dismiss {
+  color: var(--t3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Offline indicator */
+.offline-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 20px;
+  background: rgba(255,126,126,0.1);
+  border-bottom: 1px solid rgba(255,126,126,0.2);
+  width: 100%;
+  font-size: 0.7rem;
+  color: var(--red);
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+}
+body.offline .offline-bar { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- OVERLAYS -->
+<div class="offline-bar">⚡ Offline — audio plays from cache</div>
+<div class="install-bar" id="install-bar">
+  <span class="install-bar-text">Add Frequency Ritual to your home screen</span>
+  <button class="install-bar-btn" id="install-btn">Install</button>
+  <button class="install-bar-dismiss" id="install-dismiss">✕</button>
+</div>
+
+<!-- ONBOARD -->
+<div class="onboard-overlay" id="onboard">
+  <div class="onboard-steps">
+
+    <!-- Step 1: Welcome -->
+    <div class="onboard-step active" id="ob-step-1">
+      <div class="ob-logo"><span class="ob-symbol">✦</span></div>
+      <div class="ob-eyebrow">330 Year Healing System</div>
+      <h1 class="ob-title">Frequency Ritual</h1>
+      <p class="ob-body">Seven sacred bio-electric frequencies, drawn from Tibetan, Kabbalistic, Ayurvedic, and Shamanic traditions. Restored for modern healing.</p>
+      <div class="ob-proof-row">
+        <div class="ob-proof-item">
+          <span class="ob-proof-num">7</span>
+          <span class="ob-proof-label">Frequencies</span>
+        </div>
+        <div class="ob-proof-item">
+          <span class="ob-proof-num">330</span>
+          <span class="ob-proof-label">Year lineage</span>
+        </div>
+        <div class="ob-proof-item">
+          <span class="ob-proof-num">6</span>
+          <span class="ob-proof-label">Protocols</span>
+        </div>
+      </div>
+      <button class="ob-btn" id="ob-start">Begin Your Ritual</button>
+      <div class="ob-step-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+    </div>
+
+    <!-- Step 2: Constitution Quiz -->
+    <div class="onboard-step" id="ob-step-2">
+      <div class="ob-eyebrow">Your Constitution</div>
+      <h2 class="ob-title" style="font-size:1.4rem;">When your energy is off, it feels like…</h2>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-type="Sanguine">
+          <span class="quiz-opt-emoji">🌬️</span>
+          <span>Scattered — too many ideas, can't land on one</span>
+        </button>
+        <button class="quiz-opt" data-type="Melancholic">
+          <span class="quiz-opt-emoji">🌊</span>
+          <span>Heavy — overthinking, stuck inside my head</span>
+        </button>
+        <button class="quiz-opt" data-type="Choleric">
+          <span class="quiz-opt-emoji">🔥</span>
+          <span>Burning — wired but depleted, can't slow down</span>
+        </button>
+        <button class="quiz-opt" data-type="Phlegmatic">
+          <span class="quiz-opt-emoji">🌿</span>
+          <span>Flat — unmotivated, low energy, need a spark</span>
+        </button>
+      </div>
+      <div class="ob-step-dots" style="margin-top:20px;"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+    </div>
+
+    <!-- Step 3: Email Capture -->
+    <div class="onboard-step" id="ob-step-3">
+      <div class="email-step-icon">✦</div>
+      <div class="ob-eyebrow">Unlock Your Protocol</div>
+      <h2 class="ob-title" style="font-size:1.3rem;">Get your personalized daily sequence</h2>
+      <ul class="email-benefit-list">
+        <li><span class="benefit-check">✦</span> Your archetype's optimized frequency order</li>
+        <li><span class="benefit-check">✦</span> Free access to 5 of the 7 frequencies</li>
+        <li><span class="benefit-check">✦</span> 10-Day Reset protocol PDF delivered to inbox</li>
+        <li><span class="benefit-check">✦</span> Weekly frequency guidance by email</li>
+      </ul>
+      <div class="email-form">
+        <input type="text" class="email-input" id="ob-name" placeholder="First name" autocomplete="given-name">
+        <input type="email" class="email-input" id="ob-email" placeholder="Email address" autocomplete="email">
+        <button class="ob-btn" id="ob-submit">Unlock My Protocol</button>
+        <button class="ob-btn ghost" id="ob-skip">Skip — explore free access only</button>
+      </div>
+      <p class="ob-privacy">No spam. Unsubscribe any time. By entering you agree to receive the 330 Year Protocol guide and occasional healing protocols.</p>
+      <div class="ob-step-dots" style="margin-top:16px;"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPLETION -->
+<div class="completion-flash" id="completion">
+  <div class="comp-inner">
+    <div class="comp-icon">✦</div>
+    <div class="comp-title">Session Complete</div>
+    <div class="comp-sub" id="comp-sub">Your frequency ritual is recorded.</div>
+    <div class="comp-streak" id="comp-streak"></div>
+    <div class="comp-btns">
+      <button class="comp-close" id="completion-close">Close</button>
+      <button class="comp-upsell" id="comp-upsell-btn">Unlock all 7 frequencies + protocols →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GATE MODAL -->
+<div class="gate-modal" id="gate-modal">
+  <div class="gate-inner">
+    <div class="gate-icon">🔓</div>
+    <div class="gate-title">Unlock Full Access</div>
+    <div class="gate-body">Get all 7 sacred frequencies, 6 healing protocols, and your complete 10-Day Reset system.</div>
+    <div class="gate-price">
+      <span class="gate-price-num">$7</span>
+      <span class="gate-price-label">one-time · lifetime access</span>
+    </div>
+    <ul class="gate-features">
+      <li><span class="gate-check">✦</span> All 7 frequencies (incl. 777Hz + 174Hz)</li>
+      <li><span class="gate-check">✦</span> All 6 healing protocol journeys</li>
+      <li><span class="gate-check">✦</span> 10-Day Full Reset PDF guide</li>
+      <li><span class="gate-check">✦</span> Binaural beat engine (theta/alpha/delta)</li>
+      <li><span class="gate-check">✦</span> Session history + streak tracking</li>
+    </ul>
+    <a class="gate-cta" id="gate-cta-link" href="#" target="_blank">Get Full Access — $7</a>
+    <button class="gate-dismiss" id="gate-dismiss">Continue with free access</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PAGE: HEAL -->
+<div class="page active" id="page-heal">
+  <header class="app-header">
+    <div class="app-logo-row">
+      <span class="app-logo-name">Frequency Ritual</span>
+      <span class="app-logo-sub">330 Year System</span>
+    </div>
+    <div class="header-right">
+      <div class="streak-badge" id="streak-badge" style="display:none">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-count" id="streak-count">0</span>
+      </div>
+      <button class="h-btn" id="tonight-btn" title="Tonight's frequency">🌙</button>
+      <button class="h-btn" id="gate-open-btn" title="Upgrade">★</button>
+    </div>
+  </header>
+
+  <div class="mandala-wrap">
+    <canvas id="mandala-canvas" width="560" height="560"></canvas>
+    <div class="mandala-center-text">
+      <span class="m-hz" id="disp-hz">396</span>
+      <span class="m-hz-label">Hz</span>
+      <span class="m-name" id="disp-name">Emotional Release</span>
+      <span class="m-tradition" id="disp-tradition">Tibetan · Kabbalistic</span>
+    </div>
+  </div>
+
+  <div class="main-controls">
+    <button class="c-btn" id="prev-btn" title="Previous">◀</button>
+    <div class="play-ring-wrap">
+      <svg class="play-ring-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="play-ring-track" cx="32" cy="32" r="30"/>
+        <circle class="play-ring-progress" id="timer-ring" cx="32" cy="32" r="30"
+          stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
+      </svg>
+      <button class="play-btn-main" id="play-btn">▶</button>
+    </div>
+    <button class="c-btn" id="next-btn" title="Next">▶</button>
+  </div>
+
+  <div class="binaural-row">
+    <span class="binaural-label">Brainwave</span>
+    <div class="binaural-chips">
+      <button class="bi-chip" data-beat="0">Pure</button>
+      <button class="bi-chip" data-beat="6">Theta</button>
+      <button class="bi-chip active" data-beat="10">Alpha</button>
+      <button class="bi-chip" data-beat="40">Beta</button>
+    </div>
+  </div>
+
+  <div class="timer-row">
+    <button class="timer-chip active" data-mins="0">∞</button>
+    <button class="timer-chip" data-mins="5">5 min</button>
+    <button class="timer-chip" data-mins="15">15 min</button>
+    <button class="timer-chip" data-mins="30">30 min</button>
+    <button class="timer-chip" data-mins="60">60 min</button>
+    <span class="timer-display" id="timer-disp">—</span>
+  </div>
+
+  <div class="vol-row">
+    <span class="vol-icon">🔈</span>
+    <input type="range" id="vol-range" min="0" max="1" step="0.01" value="0.4">
+    <span class="vol-icon">🔊</span>
+  </div>
+
+  <div style="margin:12px 0 8px">
+    <div class="section-divider"><div class="divider-label">Select Frequency</div></div>
+    <div class="freq-scroll-wrap"><div class="freq-scroll-row" id="freq-row"></div></div>
+  </div>
+
+  <div class="effect-card" id="effect-card">
+    <div class="effect-card-label">Healing Effect</div>
+    <div class="effect-card-text" id="effect-text"></div>
+    <div class="effect-card-action" id="effect-action"></div>
+  </div>
+</div>
+
+<!-- PAGE: RITUAL -->
+<div class="page" id="page-ritual">
+  <div class="page-header">
+    <div class="page-eyebrow">Healing Journeys</div>
+    <div class="page-title">The Ritual Protocols</div>
+    <div class="page-sub">Each protocol is drawn from the 330-year lineage. Expand a journey to see the step sequence, then press Begin to launch it in the player.</div>
+  </div>
+  <div class="ritual-list" id="ritual-list"></div>
+</div>
+
+<!-- PAGE: GUIDE -->
+<div class="page" id="page-guide">
+  <div class="page-header">
+    <div class="page-eyebrow">Personal Guide</div>
+    <div class="page-title">Your Daily Protocol</div>
+    <div class="page-sub">Optimized for your constitution. Tap any frequency to load it in the player.</div>
+  </div>
+  <div class="guide-archetype-banner" id="guide-banner"></div>
+  <div class="guide-section">
+    <div class="guide-section-title">Daily Sequence</div>
+    <div id="daily-protocol"></div>
+  </div>
+  <div class="guide-section">
+    <div class="guide-section-title">Session History</div>
+    <div id="session-log"></div>
+  </div>
+  <div class="guide-section">
+    <button class="action-btn" id="reset-archetype">Change Constitution Type</button>
+    <button class="action-btn" id="clear-sessions">Clear Session History</button>
+    <button class="action-btn" id="guide-upgrade-btn">Unlock Full Access — $7</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-tab active" data-page="heal">
+    <span class="nav-tab-icon">✦</span>
+    <span class="nav-tab-label">Heal</span>
+  </button>
+  <button class="nav-tab" data-page="ritual">
+    <span class="nav-tab-icon">🌀</span>
+    <span class="nav-tab-label">Ritual</span>
+  </button>
+  <button class="nav-tab" data-page="guide">
+    <span class="nav-tab-icon">🧬</span>
+    <span class="nav-tab-label">Guide</span>
+  </button>
+</nav>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG — Replace these with your actual URLs
+═══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // Paste your Zapier / Make webhook URL here → connects to Systeme.io
+  WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/YOUR_HOOK_ID',
+  // Your Systeme.io checkout page URL for the $7 offer
+  CHECKOUT_URL: 'https://moto-city.systeme.io/healthcheckout',
+  // Unlock all features after email capture (true = email unlocks premium)
+  EMAIL_UNLOCKS_PREMIUM: false,
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════════════ */
+const FREQS = [
+  { hz: 396, name: 'Emotional Release', tradition: 'Tibetan · Kabbalistic',
+    effect: 'Dissolves guilt, fear, and root trauma. Grounds the nervous system and opens the pathway for deeper healing work.',
+    action: '✦ Best used in morning barefoot on soil or stone', emoji: '🌱', free: true },
+  { hz: 417, name: 'Breaking Resistance', tradition: 'Tibetan Healing',
+    effect: 'Breaks down cellular resistance and dissolves old patterns. Clears mental blocks and opens the channel for transformation.',
+    action: '✦ Move your body while this plays — walk, stretch, breathe', emoji: '⚡', free: true },
+  { hz: 528, name: 'DNA Repair', tradition: 'Sumerian · Maori',
+    effect: 'The love frequency. Repairs DNA, activates the heart field, and accelerates physical and emotional healing at the cellular level.',
+    action: '✦ Place hands on your chest. Breathe slowly. Receive.', emoji: '💛', free: true },
+  { hz: 120, name: 'Liver Detox', tradition: 'Ayurvedic',
+    effect: 'Clears metabolic waste from the blood. Activates the liver and lymphatic system. An ancient sound detox protocol.',
+    action: '✦ Pair with turmeric + cinnamon tea during the session', emoji: '🌿', free: false },
+  { hz: 114, name: 'Anxiety Relief', tradition: 'Shamanic',
+    effect: 'Calms the nervous system at the root. Anti-anxiety, anti-inflammatory action. Resets the stress response cycle.',
+    action: '✦ Close your eyes. 3-3-3 breath: inhale 3s, hold 3s, exhale 3s', emoji: '🌊', free: false },
+  { hz: 174, name: 'Clears Negativity', tradition: 'Sámi Shamanic',
+    effect: 'Removes negative energy, environmental toxins, and emotional residue from the energy field.',
+    action: '✦ Best used after exposure to crowds, conflict, or screens', emoji: '🔮', free: false },
+  { hz: 777, name: 'Spiritual Alignment', tradition: 'Sacred Ancient',
+    effect: 'Crown activation. Connects consciousness to higher creative flow. Used in ceremony for centuries across lineages.',
+    action: '✦ Sit in silence with eyes closed. Journal immediately after.', emoji: '✨', free: false },
+];
+
+const PROTOCOLS = [
+  {
+    icon: '🌅', name: 'Morning Activation', freqs: [396, 417], duration: '30 min',
+    desc: 'Release overnight tension and set intention for creative flow.',
+    free: true,
+    steps: [
+      { seq: '01', title: 'Ground', desc: '396Hz for 15 min. Barefoot if possible. Release what carried over from sleep.' },
+      { seq: '02', title: 'Activate', desc: '417Hz for 15 min. Move your body. Break the day open.' }
+    ]
+  },
+  {
+    icon: '🧠', name: 'Deep Work Focus', freqs: [528, 114], duration: '60 min',
+    desc: 'Sustain peak creative output during long studio sessions.',
+    free: true,
+    steps: [
+      { seq: '01', title: 'Open', desc: '528Hz for 30 min. Hands on chest. Clear the creative channel.' },
+      { seq: '02', title: 'Sustain', desc: '114Hz for 30 min. Eyes open, work mode. Nervous system regulated under load.' }
+    ]
+  },
+  {
+    icon: '🌙', name: 'Night Owl Recovery', freqs: [174, 120], duration: '45 min',
+    desc: 'After-dark sessions: clear the field and restore your system.',
+    free: false,
+    steps: [
+      { seq: '01', title: 'Clear', desc: '174Hz for 25 min. Remove energetic residue from the day.' },
+      { seq: '02', title: 'Detox', desc: '120Hz for 20 min. Drink warm water. Let the liver frequency do its overnight work.' }
+    ]
+  },
+  {
+    icon: '💫', name: 'Creative Breakthrough', freqs: [528, 777], duration: '20 min',
+    desc: 'For when you\'re stuck. Opens channels and dissolves creative blocks.',
+    free: false,
+    steps: [
+      { seq: '01', title: 'Repair', desc: '528Hz for 10 min. Hands on solar plexus. Permission slip for the creative mind.' },
+      { seq: '02', title: 'Elevate', desc: '777Hz for 10 min. Journal or voice memo immediately — catch what surfaces.' }
+    ]
+  },
+  {
+    icon: '🫁', name: 'Anxiety Reset', freqs: [114, 396], duration: '20 min',
+    desc: 'Emergency calm. Works within 10 minutes for most people.',
+    free: false,
+    steps: [
+      { seq: '01', title: 'Regulate', desc: '114Hz for 10 min. 3-3-3 breath throughout. Let the frequency lead.' },
+      { seq: '02', title: 'Ground', desc: '396Hz for 10 min. Once the spike passes, ground into the earth frequency.' }
+    ]
+  },
+  {
+    icon: '🔄', name: '10-Day Full Reset', freqs: [396, 417, 528, 120, 114, 174, 777], duration: '10 days',
+    desc: 'The complete 330-year ritual. All 7 frequencies in sequence.',
+    free: false,
+    steps: [
+      { seq: 'D1–2', title: 'Grounding Phase', desc: '396Hz each morning for 20 min. Establish the foundation.' },
+      { seq: 'D3–4', title: 'Clearing Phase', desc: '417Hz + 174Hz alternating. Break resistance and clear the field.' },
+      { seq: 'D5–7', title: 'Repair Phase', desc: '528Hz + 120Hz daily. The healing engine. Most feel the shift here.' },
+      { seq: 'D8–9', title: 'Calibration Phase', desc: '114Hz + 417Hz. Fine-tune the nervous system.' },
+      { seq: 'D10', title: 'Alignment Ceremony', desc: '777Hz for 30 min. Journal everything. The integration day.' }
+    ]
+  }
+];
+
+const ARCHETYPES = {
+  Sanguine: {
+    emoji: '🌬️', trait: 'High energy, scattered focus. Needs grounding + integration.',
+    protocol: [
+      { time: 'MORNING', hz: 396, title: 'Ground First', desc: '15 min barefoot + 396Hz. Set one intention only.' },
+      { time: 'AFTERNOON', hz: 528, title: 'Channel Creativity', desc: '30 min 528Hz in your peak creative window. No phone.' },
+      { time: 'EVENING', hz: 174, title: 'Clear & Close', desc: '15 min 174Hz. Journal what you completed.' }
+    ]
+  },
+  Melancholic: {
+    emoji: '🌊', trait: 'Deep thinker, tendency to overthink. Needs activation + lift.',
+    protocol: [
+      { time: 'MORNING', hz: 417, title: 'Break Resistance', desc: '20 min 417Hz before anything. Dissolve the stuckness.' },
+      { time: 'MIDDAY', hz: 528, title: 'Repair & Open', desc: '30 min 528Hz. Antidote to the inner critic.' },
+      { time: 'EVENING', hz: 777, title: 'Elevate', desc: '15 min 777Hz. Remember the scale of what you\'re building.' }
+    ]
+  },
+  Choleric: {
+    emoji: '🔥', trait: 'High drive, burnout risk. Needs recovery + nervous system support.',
+    protocol: [
+      { time: 'MORNING', hz: 528, title: 'Open the Heart', desc: '10 min 528Hz. Counter the drive with stillness. Non-negotiable.' },
+      { time: 'STUDIO', hz: 114, title: 'Regulate Intensity', desc: '45 min 114Hz during work. Edge without the crash.' },
+      { time: 'NIGHT', hz: 174, title: 'Full Discharge', desc: '30 min 174Hz. Progressive release from feet to crown.' }
+    ]
+  },
+  Phlegmatic: {
+    emoji: '🌿', trait: 'Steady and calm, needs motivation + energy activation.',
+    protocol: [
+      { time: 'MORNING', hz: 417, title: 'Activate', desc: '20 min 417Hz. Move while it plays. Wake the system.' },
+      { time: 'AFTERNOON', hz: 777, title: 'Inspire', desc: '30 min 777Hz. What would genuinely excite you to make today?' },
+      { time: 'EVENING', hz: 120, title: 'Detox & Restore', desc: '20 min 120Hz + turmeric tea. Let the body do its night work.' }
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════════ */
+let audioCtx = null, oscL = null, oscR = null, gainNode = null, analyser = null;
+let panL = null, panR = null;
+let isPlaying = false;
+let currentFreqIdx = 0;
+let timerMins = 0, timerSecs = 0, timerTotal = 0, timerInterval = null;
+let vol = 0.4;
+let beatHz = 10; // binaural beat frequency
+let archetype = localStorage.getItem('fr_archetype') || null;
+let sessions = JSON.parse(localStorage.getItem('fr_sessions') || '[]');
+let isPremium = localStorage.getItem('fr_premium') === '1';
+let hasEmail = localStorage.getItem('fr_email') === '1';
+let streak = parseInt(localStorage.getItem('fr_streak') || '0');
+let lastSessionDate = localStorage.getItem('fr_last_date') || '';
+let deferredInstallPrompt = null;
+
+/* ═══════════════════════════════════════════════════════════════
+   AUDIO ENGINE — TRUE BINAURAL
+═══════════════════════════════════════════════════════════════ */
+function initAudio() {
+  if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = vol;
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 1024;
+  gainNode.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function createBinauralOscillators(hz) {
+  stopOscillators();
+  // Left ear: hz - beat/2
+  oscL = audioCtx.createOscillator();
+  oscL.type = 'sine';
+  oscL.frequency.value = hz - (beatHz / 2);
+
+  // Right ear: hz + beat/2
+  oscR = audioCtx.createOscillator();
+  oscR.type = 'sine';
+  oscR.frequency.value = hz + (beatHz / 2);
+
+  if (beatHz > 0) {
+    panL = audioCtx.createStereoPanner();
+    panR = audioCtx.createStereoPanner();
+    panL.pan.value = -1;
+    panR.pan.value = 1;
+    oscL.connect(panL); panL.connect(gainNode);
+    oscR.connect(panR); panR.connect(gainNode);
+  } else {
+    // Pure tone — mono
+    oscL.connect(gainNode);
+    oscR.connect(gainNode);
+  }
+  oscL.start();
+  oscR.start();
+}
+
+function stopOscillators() {
+  [oscL, oscR].forEach(o => { if (o) { try { o.stop(); o.disconnect(); } catch(e){} } });
+  [panL, panR].forEach(p => { if (p) { try { p.disconnect(); } catch(e){} } });
+  oscL = oscR = panL = panR = null;
+}
+
+function startTone(hz) {
+  initAudio();
+  createBinauralOscillators(hz);
+  isPlaying = true;
+  updatePlayBtn();
+}
+
+function stopTone() {
+  stopOscillators();
+  isPlaying = false;
+  clearCountdown();
+  updatePlayBtn();
+  setTimerRing(0);
+}
+
+function togglePlay() {
+  const f = FREQS[currentFreqIdx];
+  if (!canPlayFreq(f)) { openGate(); return; }
+  if (isPlaying) { stopTone(); }
+  else {
+    startTone(f.hz);
+    if (timerMins > 0) startCountdown();
+  }
+}
+
+function canPlayFreq(f) {
+  return isPremium || f.free || (hasEmail && !f.free && FREQS.filter(x=>x.free).length < 5);
+}
+
+function updatePlayBtn() {
+  const btn = document.getElementById('play-btn');
+  btn.textContent = isPlaying ? '■' : '▶';
+  btn.classList.toggle('playing', isPlaying);
+}
+
+function selectFreq(idx) {
+  const f = FREQS[idx];
+  if (!canPlayFreq(f) && !isPremium) {
+    if (!hasEmail) { openGate(); return; }
+    openGate(); return;
+  }
+  currentFreqIdx = idx;
+  document.getElementById('disp-hz').textContent = f.hz;
+  document.getElementById('disp-name').textContent = f.name;
+  document.getElementById('disp-tradition').textContent = f.tradition;
+  document.getElementById('effect-text').textContent = f.effect;
+  document.getElementById('effect-action').textContent = f.action;
+  document.querySelectorAll('.freq-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
+  if (isPlaying && audioCtx) {
+    const offset = beatHz / 2;
+    if (oscL) oscL.frequency.setValueAtTime(f.hz - offset, audioCtx.currentTime);
+    if (oscR) oscR.frequency.setValueAtTime(f.hz + offset, audioCtx.currentTime);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TIMER + RING
+═══════════════════════════════════════════════════════════════ */
+function startCountdown() {
+  clearInterval(timerInterval);
+  timerSecs = timerMins * 60;
+  timerTotal = timerSecs;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSecs--;
+    updateTimerDisplay();
+    setTimerRing(1 - timerSecs / timerTotal);
+    if (timerSecs <= 0) { stopTone(); logSession(); showCompletion(); }
+  }, 1000);
+}
+
+function clearCountdown() {
+  clearInterval(timerInterval); timerInterval = null;
+  timerSecs = 0;
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timer-disp');
+  if (!timerSecs || timerMins === 0) { el.textContent = '—'; return; }
+  const m = Math.floor(timerSecs / 60).toString().padStart(2,'0');
+  const s = (timerSecs % 60).toString().padStart(2,'0');
+  el.textContent = m + ':' + s;
+}
+
+function setTimerRing(pct) {
+  const ring = document.getElementById('timer-ring');
+  const circ = 188.5;
+  ring.style.strokeDashoffset = circ - (circ * pct);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SESSION + STREAK
+═══════════════════════════════════════════════════════════════ */
+function logSession() {
+  const f = FREQS[currentFreqIdx];
+  const today = new Date().toLocaleDateString('en-US', {month:'short', day:'numeric'});
+  sessions.unshift({ hz: f.hz, name: f.name, date: today, dur: timerMins > 0 ? timerMins + ' min' : '—' });
+  if (sessions.length > 30) sessions.pop();
+  localStorage.setItem('fr_sessions', JSON.stringify(sessions));
+
+  // Streak
+  const todayKey = new Date().toDateString();
+  if (lastSessionDate !== todayKey) {
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    if (lastSessionDate === yesterday.toDateString()) {
+      streak++;
+    } else {
+      streak = 1;
+    }
+    lastSessionDate = todayKey;
+    localStorage.setItem('fr_streak', streak);
+    localStorage.setItem('fr_last_date', todayKey);
+  }
+  updateStreakBadge();
+  renderSessionLog();
+}
+
+function updateStreakBadge() {
+  const badge = document.getElementById('streak-badge');
+  const count = document.getElementById('streak-count');
+  if (streak > 0) {
+    badge.style.display = 'flex';
+    count.textContent = streak + (streak === 1 ? ' day' : ' days');
+  }
+}
+
+function renderSessionLog() {
+  const el = document.getElementById('session-log');
+  if (!sessions.length) {
+    el.innerHTML = '<div class="session-empty">No sessions yet — begin your first ritual.</div>';
+    return;
+  }
+  el.innerHTML = sessions.slice(0, 8).map(s => `
+    <div class="session-item">
+      <div>
+        <div class="session-freq">${s.hz} Hz</div>
+        <div class="session-name">${s.name}</div>
+      </div>
+      <div>
+        <div class="session-date">${s.date}</div>
+        <div class="session-dur">${s.dur}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showCompletion() {
+  const el = document.getElementById('completion');
+  document.getElementById('comp-sub').textContent = `${FREQS[currentFreqIdx].hz}Hz · ${timerMins > 0 ? timerMins + ' min' : 'free session'} · ${FREQS[currentFreqIdx].name}`;
+  document.getElementById('comp-streak').textContent = streak > 1 ? `🔥 ${streak}-day streak` : '';
+  document.getElementById('comp-upsell-btn').style.display = isPremium ? 'none' : 'block';
+  el.classList.add('show');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MANDALA CANVAS
+═══════════════════════════════════════════════════════════════ */
+const canvas = document.getElementById('mandala-canvas');
+const ctx2 = canvas.getContext('2d');
+let phase = 0;
+let ampScale = 1;
+
+function drawMandala() {
+  requestAnimationFrame(drawMandala);
+  const W = 560, H = 560, cx = W/2, cy = H/2;
+  ctx2.clearRect(0, 0, W, H);
+
+  let amp = 0;
+  if (analyser && isPlaying) {
+    const buf = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(buf);
+    let sum = 0;
+    for (let i = 0; i < buf.length; i++) sum += Math.abs(buf[i] - 128);
+    amp = sum / buf.length / 128;
+    ampScale = 1 + amp * 2.8;
+  } else {
+    ampScale += (1 - ampScale) * 0.04;
+    amp = 0;
+  }
+
+  // Rotation speed tied to current frequency (visual identity of audio)
+  const hz = FREQS[currentFreqIdx].hz;
+  const baseRot = isPlaying ? hz / 10000 : 0.0015;
+  phase += baseRot;
+
+  // Outer glow when playing
+  if (isPlaying && amp > 0.005) {
+    const glowR = 250 + amp * 70;
+    const grd = ctx2.createRadialGradient(cx, cy, glowR * 0.6, cx, cy, glowR);
+    grd.addColorStop(0, `rgba(200,169,110,${amp * 0.22})`);
+    grd.addColorStop(1, 'rgba(200,169,110,0)');
+    ctx2.fillStyle = grd;
+    ctx2.beginPath();
+    ctx2.arc(cx, cy, glowR, 0, Math.PI * 2);
+    ctx2.fill();
+  }
+
+  // Flower of Life petals — 4 rings, alternating direction
+  const rings = [
+    { r: 190, petals: 6, spin: 1,  opBase: 0.07, color: '#c8a96e', pulse: true  },
+    { r: 142, petals: 8, spin: -1, opBase: 0.11, color: '#c8a96e', pulse: false },
+    { r: 94,  petals: 12, spin: 1, opBase: 0.09, color: '#9b7fe8', pulse: true  },
+    { r: 56,  petals: 6, spin: -1, opBase: 0.16, color: '#c8a96e', pulse: false },
+    { r: 24,  petals: 6, spin: 1,  opBase: 0.25, color: '#c8a96e', pulse: false },
+  ];
+
+  rings.forEach((ring, ri) => {
+    const scl = ring.pulse ? (1 + (isPlaying ? amp * 0.12 : 0)) : 1;
+    const r = ring.r * scl;
+    const petalR = r * 0.36;
+    const rotOff = phase * ring.spin + (ri * Math.PI / (ring.petals * 0.7));
+
+    for (let p = 0; p < ring.petals; p++) {
+      const angle = (p / ring.petals) * Math.PI * 2 + rotOff;
+      const px = cx + r * 0.36 * Math.cos(angle);
+      const py = cy + r * 0.36 * Math.sin(angle);
+      ctx2.strokeStyle = ring.color;
+      ctx2.globalAlpha = ring.opBase + (isPlaying ? amp * 0.28 : 0);
+      ctx2.lineWidth = 0.7;
+      ctx2.beginPath();
+      ctx2.arc(px, py, petalR, 0, Math.PI * 2);
+      ctx2.stroke();
+    }
+    ctx2.globalAlpha = 1;
+  });
+
+  // Concentric resonance rings
+  [210, 180, 150, 122, 95, 68, 44, 22].forEach((r, i) => {
+    const pulse = i < 4 ? r * (1 + (isPlaying ? amp * Math.max(0, 0.08 - i * 0.018) : 0)) : r;
+    const opBase = i === 7 ? 0.35 : 0.055;
+    ctx2.strokeStyle = i % 2 === 0 ? '#c8a96e' : '#9b7fe8';
+    ctx2.globalAlpha = opBase + (isPlaying ? amp * 0.18 : 0);
+    ctx2.lineWidth = i === 7 ? 1.2 : 0.6;
+    ctx2.beginPath();
+    ctx2.arc(cx, cy, pulse, 0, Math.PI * 2);
+    ctx2.stroke();
+  });
+  ctx2.globalAlpha = 1;
+
+  // Radial spokes (6)
+  for (let s = 0; s < 6; s++) {
+    const angle = (s / 6) * Math.PI * 2 + phase * 0.3;
+    const inner = 22, outer = 190 * (isPlaying ? 1 + amp * 0.05 : 1);
+    ctx2.strokeStyle = '#c8a96e';
+    ctx2.globalAlpha = 0.04 + (isPlaying ? amp * 0.12 : 0);
+    ctx2.lineWidth = 0.5;
+    ctx2.beginPath();
+    ctx2.moveTo(cx + inner * Math.cos(angle), cy + inner * Math.sin(angle));
+    ctx2.lineTo(cx + outer * Math.cos(angle), cy + outer * Math.sin(angle));
+    ctx2.stroke();
+  }
+  ctx2.globalAlpha = 1;
+
+  // Center dot
+  const cdotR = isPlaying ? 4 + amp * 8 : 3;
+  const cdotGrd = ctx2.createRadialGradient(cx, cy, 0, cx, cy, cdotR * 2);
+  cdotGrd.addColorStop(0, '#c8a96e');
+  cdotGrd.addColorStop(1, 'rgba(200,169,110,0)');
+  ctx2.fillStyle = cdotGrd;
+  ctx2.beginPath();
+  ctx2.arc(cx, cy, cdotR * 2, 0, Math.PI * 2);
+  ctx2.fill();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER UI
+═══════════════════════════════════════════════════════════════ */
+function buildFreqRow() {
+  const row = document.getElementById('freq-row');
+  row.innerHTML = FREQS.map((f, i) => {
+    const locked = !isPremium && !f.free && !hasEmail;
+    return `<div class="freq-pill ${i === 0 ? 'active' : ''} ${locked ? 'locked' : ''}" data-idx="${i}">
+      ${locked ? '<span class="freq-pill-lock">🔒</span>' : ''}
+      <span class="freq-pill-hz">${f.hz}</span>
+      <span class="freq-pill-name">${f.name.split(' ')[0]}</span>
+    </div>`;
+  }).join('');
+  row.querySelectorAll('.freq-pill').forEach(p => {
+    p.addEventListener('click', () => selectFreq(parseInt(p.dataset.idx)));
+  });
+}
+
+function buildRitualList() {
+  const list = document.getElementById('ritual-list');
+  list.innerHTML = '';
+  PROTOCOLS.forEach((pr, i) => {
+    const locked = !isPremium && !pr.free;
+    const card = document.createElement('div');
+    card.className = 'ritual-card' + (locked ? ' locked-ritual' : '');
+    card.innerHTML = `
+      <div class="ritual-icon">${pr.icon}</div>
+      <div class="ritual-info">
+        <div class="ritual-name">${pr.name} ${locked ? '🔒' : ''}</div>
+        <div class="ritual-freqs">${pr.freqs.join(' → ')} Hz</div>
+        <div class="ritual-desc">${pr.desc}</div>
+      </div>
+      <div class="ritual-meta">
+        <div class="ritual-dur">${pr.duration}</div>
+        <div class="ritual-chevron">▾</div>
+      </div>
+    `;
+    const steps = document.createElement('div');
+    steps.className = 'ritual-steps';
+    steps.innerHTML = pr.steps.map(s => `
+      <div class="ritual-step">
+        <div class="step-seq">${s.seq}</div>
+        <div class="step-body">
+          <div class="step-title">${s.title}</div>
+          <div class="step-desc">${s.desc}</div>
+        </div>
+      </div>
+    `).join('') + (locked ? `<button class="ritual-start-btn" onclick="openGate()">Unlock Protocol</button>` : `<button class="ritual-start-btn" data-ritual-idx="${i}">Begin Protocol</button>`);
+
+    if (!locked) {
+      card.addEventListener('click', () => {
+        const wasExpanded = card.classList.contains('expanded');
+        document.querySelectorAll('.ritual-card.expanded').forEach(c => c.classList.remove('expanded'));
+        if (!wasExpanded) card.classList.add('expanded');
+      });
+      const startBtn = steps.querySelector('[data-ritual-idx]');
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const ridx = parseInt(startBtn.dataset.ritualIdx);
+          const firstHz = PROTOCOLS[ridx].freqs[0];
+          const fidx = FREQS.findIndex(f => f.hz === firstHz);
+          if (fidx >= 0) {
+            switchPage('heal');
+            setTimeout(() => selectFreq(fidx), 50);
+          }
+          showToast('Protocol loaded in player');
+        });
+      }
+    } else {
+      card.addEventListener('click', openGate);
+    }
+
+    list.appendChild(card);
+    list.appendChild(steps);
+  });
+}
+
+function buildGuidePage() {
+  const at = archetype ? ARCHETYPES[archetype] : null;
+  const banner = document.getElementById('guide-banner');
+  if (at) {
+    banner.innerHTML = `
+      <div class="archetype-badge">${at.emoji}</div>
+      <div class="archetype-info">
+        <div class="archetype-label">Your Constitution</div>
+        <div class="archetype-title">${archetype}</div>
+        <div class="archetype-trait">${at.trait}</div>
+      </div>
+    `;
+    const dp = document.getElementById('daily-protocol');
+    dp.innerHTML = at.protocol.map(p => {
+      const fidx = FREQS.findIndex(f => f.hz === p.hz);
+      const locked = fidx >= 0 && !isPremium && !FREQS[fidx]?.free && !hasEmail;
+      return `<div class="daily-step">
+        <div class="daily-time">${p.time}</div>
+        <div class="daily-body">
+          <span class="daily-hz-badge">${p.hz} Hz ${locked ? '🔒' : ''}</span>
+          <div class="daily-title">${p.title}</div>
+          <div class="daily-desc">${p.desc}</div>
+          ${locked ? `<button class="play-this-btn" onclick="openGate()">Unlock →</button>` : `<button class="play-this-btn" onclick="loadHz(${p.hz})">Play this →</button>`}
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    banner.innerHTML = `<div style="text-align:center;width:100%;color:var(--t3);font-size:0.8rem;padding:8px 0;">Complete the quiz to get your personalized protocol.</div>`;
+    document.getElementById('daily-protocol').innerHTML = '';
+  }
+  renderSessionLog();
+}
+
+function loadHz(hz) {
+  const fidx = FREQS.findIndex(f => f.hz === hz);
+  if (fidx >= 0) {
+    switchPage('heal');
+    setTimeout(() => selectFreq(fidx), 50);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GATE / PREMIUM
+═══════════════════════════════════════════════════════════════ */
+function openGate() {
+  document.getElementById('gate-cta-link').href = CONFIG.CHECKOUT_URL;
+  document.getElementById('gate-modal').classList.add('show');
+}
+
+function closeGate() {
+  document.getElementById('gate-modal').classList.remove('show');
+}
+
+function unlockPremium() {
+  isPremium = true;
+  localStorage.setItem('fr_premium', '1');
+  buildFreqRow();
+  buildRitualList();
+  buildGuidePage();
+  showToast('Full access unlocked ✦');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EMAIL CAPTURE → WEBHOOK
+═══════════════════════════════════════════════════════════════ */
+async function submitEmail(name, email) {
+  try {
+    if (!CONFIG.WEBHOOK_URL.includes('YOUR_HOOK_ID')) {
+      await fetch(CONFIG.WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, archetype, source: 'frequency-ritual-app', date: new Date().toISOString() }),
+        mode: 'no-cors'
+      });
+    }
+  } catch (e) { /* fail silently — user experience must not break */ }
+
+  hasEmail = true;
+  localStorage.setItem('fr_email', '1');
+  localStorage.setItem('fr_email_address', email);
+  if (CONFIG.EMAIL_UNLOCKS_PREMIUM) unlockPremium();
+  else { buildFreqRow(); buildRitualList(); buildGuidePage(); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════════ */
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAGE ROUTING
+═══════════════════════════════════════════════════════════════ */
+function switchPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name)?.classList.add('active');
+  document.querySelector(`.nav-tab[data-page="${name}"]`)?.classList.add('active');
+  if (name === 'guide') buildGuidePage();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TONIGHT BUTTON
+═══════════════════════════════════════════════════════════════ */
+function tonightFreq() {
+  const h = new Date().getHours();
+  let idx;
+  if (h >= 5 && h < 9) idx = 0;       // 396 morning
+  else if (h >= 9 && h < 12) idx = 1;  // 417 activate
+  else if (h >= 12 && h < 17) idx = 2; // 528 focus
+  else if (h >= 17 && h < 20) idx = 3; // 120 detox
+  else idx = 4;                         // 114 calm / night
+  selectFreq(idx);
+  if (!isPlaying) togglePlay();
+  showToast('Tonight\'s ritual started');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ONBOARDING
+═══════════════════════════════════════════════════════════════ */
+let pendingArchetype = null;
+
+function showOnboardStep(n) {
+  document.querySelectorAll('.onboard-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('ob-step-' + n)?.classList.add('active');
+}
+
+function completeOnboard() {
+  document.getElementById('onboard').classList.add('hidden');
+  localStorage.setItem('fr_onboarded', '1');
+  if (archetype) buildGuidePage();
+  updateStreakBadge();
+}
+
+// Step 1 → 2
+document.getElementById('ob-start').addEventListener('click', () => showOnboardStep(2));
+
+// Quiz options
+document.querySelectorAll('.quiz-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    pendingArchetype = btn.dataset.type;
+    setTimeout(() => showOnboardStep(3), 280);
+  });
+});
+
+// Submit email
+document.getElementById('ob-submit').addEventListener('click', async () => {
+  const name = document.getElementById('ob-name').value.trim();
+  const email = document.getElementById('ob-email').value.trim();
+  if (!email || !email.includes('@')) { showToast('Enter a valid email'); return; }
+  if (pendingArchetype) { archetype = pendingArchetype; localStorage.setItem('fr_archetype', archetype); }
+  document.getElementById('ob-submit').textContent = 'Sending…';
+  await submitEmail(name, email);
+  document.getElementById('ob-submit').textContent = 'Unlock My Protocol';
+  completeOnboard();
+});
+
+// Skip
+document.getElementById('ob-skip').addEventListener('click', () => {
+  if (pendingArchetype) { archetype = pendingArchetype; localStorage.setItem('fr_archetype', archetype); }
+  completeOnboard();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   BIND CONTROLS
+═══════════════════════════════════════════════════════════════ */
+document.getElementById('play-btn').addEventListener('click', togglePlay);
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  let idx = (currentFreqIdx - 1 + FREQS.length) % FREQS.length;
+  selectFreq(idx);
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  let idx = (currentFreqIdx + 1) % FREQS.length;
+  selectFreq(idx);
+});
+
+document.getElementById('tonight-btn').addEventListener('click', tonightFreq);
+document.getElementById('gate-open-btn').addEventListener('click', openGate);
+document.getElementById('gate-dismiss').addEventListener('click', closeGate);
+document.getElementById('gate-modal').addEventListener('click', e => { if (e.target === document.getElementById('gate-modal')) closeGate(); });
+
+document.querySelectorAll('.timer-chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.timer-chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    timerMins = parseInt(c.dataset.mins);
+    if (isPlaying && timerMins > 0) startCountdown();
+    else if (timerMins === 0) clearCountdown();
+  });
+});
+
+document.querySelectorAll('.bi-chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.bi-chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    beatHz = parseInt(c.dataset.beat);
+    if (isPlaying) {
+      const hz = FREQS[currentFreqIdx].hz;
+      stopOscillators();
+      createBinauralOscillators(hz);
+    }
+    const labels = {0:'Pure tone',6:'Theta wave (6Hz)',10:'Alpha wave (10Hz)',40:'Beta wave (40Hz)'};
+    showToast(labels[beatHz] || 'Binaural mode set');
+  });
+});
+
+document.getElementById('vol-range').addEventListener('input', e => {
+  vol = parseFloat(e.target.value);
+  if (gainNode) gainNode.gain.value = vol;
+});
+
+document.querySelectorAll('.nav-tab').forEach(t => {
+  t.addEventListener('click', () => switchPage(t.dataset.page));
+});
+
+document.getElementById('completion-close').addEventListener('click', () => {
+  document.getElementById('completion').classList.remove('show');
+});
+document.getElementById('comp-upsell-btn').addEventListener('click', () => {
+  document.getElementById('completion').classList.remove('show');
+  openGate();
+});
+
+document.getElementById('reset-archetype').addEventListener('click', () => {
+  localStorage.removeItem('fr_archetype');
+  localStorage.removeItem('fr_onboarded');
+  archetype = null;
+  document.getElementById('onboard').classList.remove('hidden');
+  showOnboardStep(2);
+});
+document.getElementById('clear-sessions').addEventListener('click', () => {
+  sessions = [];
+  streak = 0;
+  localStorage.removeItem('fr_sessions');
+  localStorage.removeItem('fr_streak');
+  localStorage.removeItem('fr_last_date');
+  renderSessionLog();
+  updateStreakBadge();
+  showToast('Session history cleared');
+});
+document.getElementById('guide-upgrade-btn').addEventListener('click', openGate);
+
+// Offline
+window.addEventListener('online', () => document.body.classList.remove('offline'));
+window.addEventListener('offline', () => document.body.classList.add('offline'));
+
+/* ═══════════════════════════════════════════════════════════════
+   PWA INSTALL
+═══════════════════════════════════════════════════════════════ */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!localStorage.getItem('fr_install_dismissed')) {
+    document.getElementById('install-bar').classList.add('show');
+  }
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') showToast('Frequency Ritual installed ✦');
+    deferredInstallPrompt = null;
+    document.getElementById('install-bar').classList.remove('show');
+  }
+});
+document.getElementById('install-dismiss').addEventListener('click', () => {
+  document.getElementById('install-bar').classList.remove('show');
+  localStorage.setItem('fr_install_dismissed', '1');
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   SERVICE WORKER (PWA offline)
+═══════════════════════════════════════════════════════════════ */
+if ('serviceWorker' in navigator) {
+  // SW would be registered from a real server — skip in artifact context
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════════ */
+// Check if already onboarded
+if (localStorage.getItem('fr_onboarded') === '1') {
+  document.getElementById('onboard').classList.add('hidden');
+}
+
+// Initial display
+const initialFreq = FREQS[0];
+document.getElementById('disp-hz').textContent = initialFreq.hz;
+document.getElementById('disp-name').textContent = initialFreq.name;
+document.getElementById('disp-tradition').textContent = initialFreq.tradition;
+document.getElementById('effect-text').textContent = initialFreq.effect;
+document.getElementById('effect-action').textContent = initialFreq.action;
+
+buildFreqRow();
+buildRitualList();
+updateStreakBadge();
+drawMandala();
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (e.code === 'ArrowLeft') document.getElementById('prev-btn').click();
+  if (e.code === 'ArrowRight') document.getElementById('next-btn').click();
+});
+</script>
+
+</body></html>
+</body>
+</html>
